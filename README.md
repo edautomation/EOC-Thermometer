@@ -1,2 +1,13 @@
-# EOC-Thermometer
-Toy example to illustrate top-down design for embedded systems in a workshop at the Embedded Online Conference 2026 https://embeddedonlineconference.com/session/top_down_design_modernizing_embedded_software_for_business_value
+# Ex-1
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/edautomation/EOC-Thermometer?ref=ex-1)
+
+Write display and button HAL interface in `app/hal_display.h` and `app/hal_button.h` files.
+
+### Contract for display:
+- Display all segments
+- Show temperature
+- Show humidity
+
+### Contract for button:
+- Notify when button was pressed
