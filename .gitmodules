@@ -1,0 +1,9 @@
+[submodule "lib/simple-fifo"]
+	path = lib/simple-fifo
+	url = https://github.com/edautomation/simple-fifo.git
+[submodule "lib/etl"]
+	path = lib/etl
+	url = https://github.com/ETLCPP/etl.git
+[submodule "lib/fff"]
+	path = lib/fff
+	url = https://github.com/meekrosoft/fff.git
