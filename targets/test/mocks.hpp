@@ -38,7 +38,7 @@ DECLARE_FAKE_VOID_FUNC(hal_display_show_temperature, float);
 DECLARE_FAKE_VOID_FUNC(hal_display_show_humidity, uint32_t);
 DECLARE_FAKE_VOID_FUNC(hal_display_show_error);
 
-DECLARE_FAKE_VOID_FUNC(app_button_init);
+DECLARE_FAKE_VOID_FUNC(hal_button_init);
 
 DECLARE_FAKE_VOID_FUNC(app_os_init);
 DECLARE_FAKE_VOID_FUNC(app_os_run);

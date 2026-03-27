@@ -1,5 +1,6 @@
 *.bkp
 build/
+**settings.local.json
 
 # Prerequisites
 *.d

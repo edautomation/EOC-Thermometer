@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Build options
 option(BUILD_TARGET_TEST "Build unit tests" ON)
+option(BUILD_TARGET_SIM "Build simulator" ON)
 
 # FetchContent for external libraries
 include(FetchContent)
@@ -42,6 +43,36 @@ function(add_common_compile_options target_name)
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
   )
 endfunction()
+
+# ============================================================================
+# Target: Simulator
+# ============================================================================
+
+if(BUILD_TARGET_SIM)
+  add_executable(simulator
+    ${CMAKE_CURRENT_SOURCE_DIR}/global_defs.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/app_controller.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/app_event_queue.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/app_fsm.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/app_os.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/simple-fifo/byte_fifo.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/targets/sim/main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/targets/sim/hal_button_sim.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/targets/sim/hal_display_sim.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/targets/sim/hal_mcu_sim.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/targets/sim/hal_sensor_sim.cpp
+  )
+
+  target_include_directories(simulator PRIVATE
+    .
+    app/
+    lib/etl/include/
+    lib/simple-fifo/
+    targets/sim/
+  )
+
+  add_common_compile_options(simulator)
+endif()
 
 # ============================================================================
 # Target: Unit Tests

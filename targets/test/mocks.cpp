@@ -29,7 +29,7 @@ DEFINE_FAKE_VOID_FUNC(hal_display_show_temperature, float);
 DEFINE_FAKE_VOID_FUNC(hal_display_show_humidity, uint32_t);
 DEFINE_FAKE_VOID_FUNC(hal_display_show_error);
 
-DEFINE_FAKE_VOID_FUNC(app_button_init);
+DEFINE_FAKE_VOID_FUNC(hal_button_init);
 
 DEFINE_FAKE_VOID_FUNC(app_os_init);
 DEFINE_FAKE_VOID_FUNC(app_os_run);
@@ -65,7 +65,7 @@ void ResetMocks()
     RESET_FAKE(hal_display_show_humidity);
     RESET_FAKE(hal_display_show_error);
 
-    RESET_FAKE(app_button_init);
+    RESET_FAKE(hal_button_init);
 
     RESET_FAKE(app_os_init);
     RESET_FAKE(app_os_run);
