@@ -1,0 +1,26 @@
+name: Build and Test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure CMake
+        run: cmake -S . -B build/test -DBUILD_TARGET_TEST=ON
+
+      - name: Build
+        run: cmake --build build/test --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build/test --output-on-failure
