@@ -5,7 +5,11 @@
 
 enum event_t
 {
+    EVT_INIT_DONE,
     EVT_BUTTON_SHORT_PRESS,
+    EVT_SENSOR_READ_COMPLETE,
+    EVT_ERROR,
+    EVT_RECOVERED,
     EVT_MAX,  // Do not use, it just indicates the total number of events
 };
 
