@@ -155,6 +155,7 @@ TEST_F(ControllerTest, Temperature_CntResetsOnReentry)
     ResetMocks();
 
     // A fresh 4 invalids are now required to trigger EVT_ERROR
+    hal_sensor_get_temperature_fake.return_val = 200.0f;  // invalid (> 100)
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
@@ -181,6 +182,7 @@ TEST_F(ControllerTest, Humidity_CntResetsOnReentry)
     ResetMocks();
 
     // A fresh 4 invalids are now required to trigger EVT_ERROR
+    hal_sensor_get_humidity_fake.return_val = 200u;  // invalid (> 100)
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
