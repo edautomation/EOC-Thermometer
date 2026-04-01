@@ -9,6 +9,9 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).parent.resolve()
 
+GMAKE = Path("C:/ti/ccs2041/ccs/utils/bin/gmake.exe")
+MSP430_PROJECT_DIR = ROOT_DIR / "targets" / "msp430" / "CCS-Workspace" / "EOC-Thermo"
+
 TARGETS = {
     "test": {
         "description": "Unit tests (GoogleTest)",
@@ -22,6 +25,10 @@ TARGETS = {
         "build_dir": ROOT_DIR / "build" / "sim",
         "executable": "simulator",
     },
+    "msp430": {
+        "description": "MSP430 firmware (TI CCS)",
+        "build_dir": MSP430_PROJECT_DIR,
+    },
 }
 
 
@@ -29,6 +36,49 @@ def run(cmd: list, cwd: Path) -> int:
     print(f">> {' '.join(str(c) for c in cmd)}")
     result = subprocess.run(cmd, cwd=cwd)
     return result.returncode
+
+
+def run_gmake(build_dir: Path, target: str) -> int:
+    """Run TI gmake with the given target, streaming output."""
+    proc = subprocess.Popen(
+        [str(GMAKE), target],
+        cwd=build_dir,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    for line in iter(proc.stdout.readline, b""):
+        sys.stdout.buffer.write(line)
+        sys.stdout.buffer.flush()
+    proc.wait()
+    return proc.returncode
+
+
+def build_msp430(args) -> None:
+    """Build the MSP430 target using CCS-generated makefiles."""
+    config = args.ccs_config
+
+    if not GMAKE.is_file():
+        print(f"Error: gmake not found at {GMAKE}", file=sys.stderr)
+        print("Install TI Code Composer Studio or update the GMAKE path.", file=sys.stderr)
+        sys.exit(1)
+
+    build_dir = MSP430_PROJECT_DIR / config
+    if not build_dir.is_dir():
+        print(f"Error: build directory not found: {build_dir}", file=sys.stderr)
+        print(f"Run an initial '{config}' build from CCS IDE to generate the makefiles.", file=sys.stderr)
+        sys.exit(1)
+
+    if args.clean:
+        print(f"Cleaning {config}...")
+        rc = run_gmake(build_dir, "clean")
+        if rc != 0:
+            sys.exit(rc)
+
+    print(f"Building MSP430 ({config})...")
+    rc = run_gmake(build_dir, "all")
+    if rc != 0:
+        print(f"Build failed (exit code {rc})")
+    sys.exit(rc)
 
 
 def find_executable(build_dir: Path, name: str) -> Path | None:
@@ -86,7 +136,17 @@ def main():
         action="store_true",
         help="Remove the build directory before configuring (clean build).",
     )
+    parser.add_argument(
+        "--ccs-config",
+        choices=["Debug", "Release"],
+        default="Debug",
+        help="CCS build configuration for the msp430 target (default: Debug).",
+    )
     args = parser.parse_args()
+
+    if args.target == "msp430":
+        build_msp430(args)
+        return
 
     target = TARGETS[args.target]
     build_dir = target["build_dir"]

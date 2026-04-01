@@ -4,8 +4,8 @@
 /**
  * @brief Initialize the button hardware.
  *
- * Configures the button GPIO and its interrupt. When a button press is
- * detected, the interrupt handler must post the appropriate event to notify
+ * Configures the button. When a button press is
+ * detected, post the appropriate event to notify
  * the application.
  */
 void hal_button_init(void);

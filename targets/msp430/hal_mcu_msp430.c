@@ -1,0 +1,88 @@
+#include "hal_mcu.h"
+
+#include "intrinsics.h"
+#include "msp430fr4133.h"
+#include "wdt_a.h"
+
+#include <msp430.h>
+
+#define GIE_MASK (1 << 3)  // See reference manual CPU status register
+
+static volatile uint16_t gie_before_critical_section_ = 0;
+
+void ENTER_CRITICAL_SECTION(void)
+{
+    // Store the value of the GIE mask so we know if we need to re-enable the
+    // interrupts at the end of the critical section.
+    gie_before_critical_section_ = (__get_SR_register() & GIE_MASK);
+    __disable_interrupt();
+
+    // DINT must be executed at least one instruction
+    // before the uninterruptible code
+    __no_operation();
+}
+
+void EXIT_CRITICAL_SECTION(void)
+{
+    // Only enable interrupts if they were enabled before.
+    // Otherwise we might nest interrupts if this function is
+    // called from within an interrupt
+    if (gie_before_critical_section_)
+    {
+        __enable_interrupt();
+    }
+}
+
+void hal_mcu_init_clocks(void)
+{
+    P4SEL0 |= BIT1 + BIT2;  // Select pins 4.1 and 4.2 as crystal functions
+    do
+    {
+        CSCTL7 &= ~(XT1OFFG + DCOFFG);  // Clear XT1 and DCO fault flag
+        SFRIFG1 &= ~OFIFG;
+    } while (SFRIFG1 & OFIFG);  // Test oscillator fault flag
+    CSCTL4 = SELA__XT1CLK;  // IMPORTANT Select ACLK = XT1 = 32768Hz
+}
+
+void hal_mcu_enable_interrupts(void)
+{
+    __enable_interrupt();
+}
+
+void hal_mcu_disable_interrupts(void)
+{
+    __disable_interrupt();
+}
+
+void hal_mcu_wdg_init(void)
+{
+    // TODO: Set period > 1s (e.g. 5s), so we can monitor other timeouts (e.g. i2c) before the watchdog kicks in
+    WDT_A_initWatchdogTimer(WDT_A_BASE, WDT_A_CLOCKSOURCE_ACLK, WDT_A_CLOCKDIVIDER_8192);
+}
+
+void hal_mcu_wdg_start(void)
+{
+    WDT_A_start(WDT_A_BASE);
+}
+
+void hal_mcu_wdg_stop(void)
+{
+    WDT_A_hold(WDT_A_BASE);
+}
+
+void hal_mcu_wdg_service(void)
+{
+    WDT_A_resetTimer(WDT_A_BASE);
+}
+
+void hal_mcu_doze(void)
+{
+    __bis_SR_register(LPM0_bits | GIE);
+}
+
+void hal_mcu_sleep(void)
+{
+    // Might enter another mode depending on clocks being used
+    // Atomically set GIE and sleep bits
+    __bis_SR_register(LPM3_bits | GIE);
+}
