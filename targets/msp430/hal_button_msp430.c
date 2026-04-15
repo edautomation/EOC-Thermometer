@@ -10,10 +10,10 @@
 // TODO: adjust to target
 #define BUTTON_PIN_NR (1 << 2)  // Launchpad P1.2
 
-#define ACLK_FREQ_HZ      32768U
-#define TICK_DURATION_MS   2U    // x 16bits => 32ms debouncing
-#define TICK_DURATION_COUNTS (ACLK_FREQ_HZ * TICK_DURATION_MS / 1000U)
-#define SHORT_PRESS_TICKS  (100U / TICK_DURATION_MS)
+#define ACLK_FREQ_HZ         32768U
+#define TICK_DURATION_MS     2U  // x 16bits => 32ms debouncing
+#define TICK_DURATION_COUNTS ((ACLK_FREQ_HZ / 1000U) * TICK_DURATION_MS)
+#define SHORT_PRESS_TICKS    (100U / TICK_DURATION_MS)
 
 #define SHIFT_REG_FULL  ((uint16_t)0xFFFF)
 #define SHIFT_REG_EMPTY ((uint16_t)0x0000)
@@ -124,8 +124,8 @@ void hal_button_init(void)
     P1IE |= BUTTON_PIN_NR;    // Enable interrupt
 
     // Configure timer with ACLK (active in LPM3), do not start it
-    TA0CTL &= ~MC_3;          // Stop timer
-    TA0CTL |= TASSEL__ACLK;   // ACLK = 32768Hz, stays on in LPM3
+    TA0CTL &= ~MC_3;         // Stop timer
+    TA0CTL |= TASSEL__ACLK;  // ACLK = 32768Hz, stays on in LPM3
     TA0CCR0 = TICK_DURATION_COUNTS;
 }
 
