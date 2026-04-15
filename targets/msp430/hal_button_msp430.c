@@ -146,4 +146,5 @@ __interrupt void Timer0_A0_ISR(void)
 {
     // No need to clear the interrupt flag, automatically done for CCR0
     exec_button_state_machine();
+    __low_power_mode_off_on_exit();
 }

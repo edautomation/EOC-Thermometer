@@ -50,4 +50,5 @@ __interrupt void RtcIsr(void)
 {
     RTC_clearInterrupt(RTC_BASE, RTC_OVERFLOW_INTERRUPT_FLAG);
     app_os_post(EVT_SENSOR_READ_COMPLETE);
+    __low_power_mode_off_on_exit();
 }

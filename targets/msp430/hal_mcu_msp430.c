@@ -85,5 +85,5 @@ void hal_mcu_sleep(void)
 {
     // Might enter another mode depending on clocks being used
     // Atomically set GIE and sleep bits
-    __bis_SR_register(/*LPM3_bits |*/ GIE);
+    __bis_SR_register(LPM3_bits | GIE);
 }
