@@ -32,6 +32,16 @@ static void init_gpios(void)
     P6SEL0 = 0x00;
     P7SEL0 = 0x00;
     P8SEL0 = 0x00;
+
+    /* Set outputs to low */
+    P1OUT = 0x00;
+    P2OUT = 0x00;
+    P3OUT = 0x00;
+    P4OUT = 0x00;
+    P5OUT = 0x00;
+    P6OUT = 0x00;
+    P7OUT = 0x00;
+    P8OUT = 0x00;
 }
 
 void ENTER_CRITICAL_SECTION(void)
@@ -83,7 +93,7 @@ void hal_mcu_disable_interrupts(void)
 
 void hal_mcu_wdg_init(void)
 {
-    // TODO: Set period > 1s (e.g. 5s), so we can monitor other timeouts (e.g. i2c) before the watchdog kicks in
+    // 16s timeout
     WDT_A_initWatchdogTimer(WDT_A_BASE, WDT_A_CLOCKSOURCE_ACLK, WDT_A_CLOCKDIVIDER_512K);
 }
 

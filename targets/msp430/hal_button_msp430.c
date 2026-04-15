@@ -121,7 +121,7 @@ void hal_button_init(void)
     P1OUT |= BUTTON_PIN_NR;   // Pull-up
     P1REN |= BUTTON_PIN_NR;   // Enable pull resistor
     P1IES |= BUTTON_PIN_NR;   // High to low transition
-    P1IE |= BUTTON_PIN_NR;    // Enable interrupt
+    enable_button_interrupt();
 
     // Configure timer with ACLK (active in LPM3), do not start it
     TA0CTL &= ~MC_3;         // Stop timer

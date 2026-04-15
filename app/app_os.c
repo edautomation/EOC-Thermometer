@@ -48,9 +48,10 @@ void app_os_run(void)
     bool is_event = get_event(&event);
     if (!is_event)
     {
-        hal_mcu_wdg_stop();
+        // Watchdog not stopped because measurements showed it's consumption is not relevant.
+        // Watchdog timeout must be set to a longer value than the max expected sleep time.
+
         hal_mcu_sleep();  // This enables interrupts
-        hal_mcu_wdg_start();
     }
     else
     {
