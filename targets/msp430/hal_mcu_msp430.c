@@ -5,12 +5,34 @@
 #include "pmm.h"
 #include "wdt_a.h"
 
-
 #include <msp430.h>
 
 #define GIE_MASK (1 << 3)  // See reference manual CPU status register
 
 static volatile uint16_t gie_before_critical_section_ = 0;
+
+static void init_gpios(void)
+{
+    /* All pins to output */
+    P1DIR = 0xFF;
+    P2DIR = 0xFF;
+    P3DIR = 0xFF;
+    P4DIR = 0xFF;
+    P5DIR = 0xFF;
+    P6DIR = 0xFF;
+    P7DIR = 0xFF;
+    P8DIR = 0xFF;
+
+    /* Set to GPIO */
+    P1SEL0 = 0x00;
+    P2SEL0 = 0x00;
+    P3SEL0 = 0x00;
+    P4SEL0 = 0x00;
+    P5SEL0 = 0x00;
+    P6SEL0 = 0x00;
+    P7SEL0 = 0x00;
+    P8SEL0 = 0x00;
+}
 
 void ENTER_CRITICAL_SECTION(void)
 {
@@ -38,6 +60,7 @@ void EXIT_CRITICAL_SECTION(void)
 void hal_mcu_init_clocks(void)
 {
     PMM_unlockLPM5();  // not worth having its own function, so put here
+    init_gpios();      // idem
 
     P4SEL0 |= BIT1 + BIT2;  // Select pins 4.1 and 4.2 as crystal functions
     do
