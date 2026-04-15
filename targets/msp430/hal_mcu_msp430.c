@@ -2,7 +2,9 @@
 
 #include "intrinsics.h"
 #include "msp430fr4133.h"
+#include "pmm.h"
 #include "wdt_a.h"
+
 
 #include <msp430.h>
 
@@ -35,6 +37,8 @@ void EXIT_CRITICAL_SECTION(void)
 
 void hal_mcu_init_clocks(void)
 {
+    PMM_unlockLPM5();  // not worth having its own function, so put here
+
     P4SEL0 |= BIT1 + BIT2;  // Select pins 4.1 and 4.2 as crystal functions
     do
     {
