@@ -87,10 +87,7 @@ void hal_display_show_humidity(uint32_t humidity)
         humidity -= (tens * 10);
         showChar(tens + '0', pos3);
     }
-    if (humidity >= 1)
-    {
-        showChar(humidity + '0', pos4);
-    }
+    showChar(humidity + '0', pos4);
 }
 
 void hal_display_show_error(void)
