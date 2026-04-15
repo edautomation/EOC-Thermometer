@@ -22,7 +22,7 @@ void hal_sensor_init(void)
 void hal_sensor_configure(void)
 {
     RTC_enableInterrupt(RTC_BASE, RTC_OVERFLOW_INTERRUPT);
-    RTC_start(RTC_BASE, RTC_CLOCKSOURCE_ACLK);
+    RTC_start(RTC_BASE, RTC_CLOCKSOURCE_XT1CLK);
 }
 
 float hal_sensor_get_temperature(void)

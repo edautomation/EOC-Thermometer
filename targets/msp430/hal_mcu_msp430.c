@@ -57,11 +57,12 @@ void hal_mcu_disable_interrupts(void)
 void hal_mcu_wdg_init(void)
 {
     // TODO: Set period > 1s (e.g. 5s), so we can monitor other timeouts (e.g. i2c) before the watchdog kicks in
-    WDT_A_initWatchdogTimer(WDT_A_BASE, WDT_A_CLOCKSOURCE_ACLK, WDT_A_CLOCKDIVIDER_8192);
+    WDT_A_initWatchdogTimer(WDT_A_BASE, WDT_A_CLOCKSOURCE_ACLK, WDT_A_CLOCKDIVIDER_512K);
 }
 
 void hal_mcu_wdg_start(void)
 {
+    WDT_A_resetTimer(WDT_A_BASE);
     WDT_A_start(WDT_A_BASE);
 }
 
@@ -84,5 +85,5 @@ void hal_mcu_sleep(void)
 {
     // Might enter another mode depending on clocks being used
     // Atomically set GIE and sleep bits
-    __bis_SR_register(LPM3_bits | GIE);
+    __bis_SR_register(/*LPM3_bits |*/ GIE);
 }
