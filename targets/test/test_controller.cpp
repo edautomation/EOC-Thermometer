@@ -32,7 +32,7 @@ class ControllerTest : public ::testing::Test
     void drive_to_error()
     {
         drive_to_temperature();
-        hal_sensor_get_temperature_fake.return_val = 200.0f;  // invalid (> 100)
+        hal_sensor_get_temperature_fake.return_val = 400;  // invalid (> 200 half-degrees = 100°C)
         app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
         app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
         app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
@@ -51,16 +51,16 @@ TEST_F(ControllerTest, NormalCycle_TempToHumidityToTemp)
     EXPECT_EQ(hal_display_show_humidity_fake.arg0_val, 65u);
 
     // state_humidity -> state_temperature via short press
-    hal_sensor_get_temperature_fake.return_val = 22.5f;
+    hal_sensor_get_temperature_fake.return_val = 45;  // 22.5°C in half-degrees
     app_controller_dispatch(EVT_BUTTON_SHORT_PRESS);
     EXPECT_GE(hal_display_show_temperature_fake.call_count, 1u);
-    EXPECT_EQ(hal_display_show_temperature_fake.arg0_val, 22.5f);
+    EXPECT_EQ(hal_display_show_temperature_fake.arg0_val, 45);
 }
 
 TEST_F(ControllerTest, Temperature_ToError_OnSensorFail)
 {
     // 4 consecutive invalid temperature readings post EVT_ERROR (cnt > 3)
-    hal_sensor_get_temperature_fake.return_val = 200.0f;  // invalid (> 100)
+    hal_sensor_get_temperature_fake.return_val = 400;  // invalid (> 200 half-degrees = 100°C)
 
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
@@ -102,7 +102,7 @@ TEST_F(ControllerTest, Error_Recovery_ToTemperature)
     drive_to_error();
 
     // Valid temperature reading in state_error posts EVT_RECOVERED
-    hal_sensor_get_temperature_fake.return_val = 25.0f;  // valid (<= 100)
+    hal_sensor_get_temperature_fake.return_val = 50;  // 25°C in half-degrees, valid
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     EXPECT_EQ(app_os_post_fake.call_count, 1u);
     EXPECT_EQ(app_os_post_fake.arg0_val, EVT_RECOVERED);
@@ -114,10 +114,10 @@ TEST_F(ControllerTest, Error_Recovery_ToTemperature)
 
 TEST_F(ControllerTest, Temperature_ValidSensorRead_ShowsTemperature)
 {
-    hal_sensor_get_temperature_fake.return_val = 25.0f;  // valid (<= 100)
+    hal_sensor_get_temperature_fake.return_val = 50;  // 25°C in half-degrees, valid
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     EXPECT_GE(hal_display_show_temperature_fake.call_count, 1u);
-    EXPECT_EQ(hal_display_show_temperature_fake.arg0_val, 25.0f);
+    EXPECT_EQ(hal_display_show_temperature_fake.arg0_val, 50);
     EXPECT_EQ(app_os_post_fake.call_count, 0u);
 }
 
@@ -136,7 +136,7 @@ TEST_F(ControllerTest, Error_InvalidSensorRead_NoRecovery)
 {
     drive_to_error();
 
-    hal_sensor_get_temperature_fake.return_val = 200.0f;  // invalid (> 100)
+    hal_sensor_get_temperature_fake.return_val = 400;  // invalid (> 200 half-degrees = 100°C)
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     EXPECT_EQ(app_os_post_fake.call_count, 0u);
 }
@@ -155,7 +155,7 @@ TEST_F(ControllerTest, Temperature_CntResetsOnReentry)
     ResetMocks();
 
     // A fresh 4 invalids are now required to trigger EVT_ERROR
-    hal_sensor_get_temperature_fake.return_val = 200.0f;  // invalid (> 100)
+    hal_sensor_get_temperature_fake.return_val = 400;  // invalid (> 200 half-degrees = 100°C)
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);
     app_controller_dispatch(EVT_SENSOR_READ_COMPLETE);

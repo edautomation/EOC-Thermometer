@@ -29,12 +29,12 @@ DECLARE_FAKE_VOID_FUNC(hal_mcu_sleep_deep);
 
 DECLARE_FAKE_VOID_FUNC(hal_sensor_init);
 DECLARE_FAKE_VOID_FUNC(hal_sensor_configure);
-DECLARE_FAKE_VALUE_FUNC(float, hal_sensor_get_temperature);
+DECLARE_FAKE_VALUE_FUNC(int16_t, hal_sensor_get_temperature);
 DECLARE_FAKE_VALUE_FUNC(uint32_t, hal_sensor_get_humidity);
 
 DECLARE_FAKE_VOID_FUNC(hal_display_init);
 DECLARE_FAKE_VOID_FUNC(hal_display_show_splash);
-DECLARE_FAKE_VOID_FUNC(hal_display_show_temperature, float);
+DECLARE_FAKE_VOID_FUNC(hal_display_show_temperature, int16_t);
 DECLARE_FAKE_VOID_FUNC(hal_display_show_humidity, uint32_t);
 DECLARE_FAKE_VOID_FUNC(hal_display_show_error);
 

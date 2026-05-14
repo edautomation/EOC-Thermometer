@@ -2,13 +2,12 @@
 
 #include "app_os.h"
 
+#include "bsp.h"
+#include "mcal_dio.h"
+
 #include <msp430.h>
 
-#include <stddef.h>
 #include <stdint.h>
-
-// TODO: adjust to target
-#define BUTTON_PIN_NR (1 << 2)  // Launchpad P1.2
 
 #define ACLK_FREQ_HZ         32768U
 #define TICK_DURATION_MS     2U  // x 16bits => 32ms debouncing
@@ -29,6 +28,8 @@ typedef enum
 static volatile button_state_t state_ = BTN_STATE_RELEASED;
 static volatile uint16_t shift_register_ = 0;
 
+static void button_isr(void);
+
 static void start_timer(void)
 {
     TA0CTL |= TACLR;
@@ -45,19 +46,18 @@ static void stop_timer(void)
 
 static void enable_button_interrupt(void)
 {
-    P1IFG &= ~BUTTON_PIN_NR;
-    P1IE |= BUTTON_PIN_NR;
+    mcal_dio_interrupt_enable(BSP_BUTTON_PORT, BSP_BUTTON_BIT,
+                              MCAL_DIO_INT_EDGE_FALLING, button_isr);
 }
 
 static void disable_button_interrupt(void)
 {
-    P1IE &= ~BUTTON_PIN_NR;   // Disable the interrupt
-    P1IFG &= ~BUTTON_PIN_NR;  // Clear the flag
+    mcal_dio_interrupt_disable(BSP_BUTTON_PORT, BSP_BUTTON_BIT);
 }
 
 static void update_shift_register(void)
 {
-    uint8_t is_pressed = ((P1IN & BUTTON_PIN_NR) == 0) ? 1u : 0u;
+    uint8_t is_pressed = mcal_dio_read(BSP_BUTTON_PORT, BSP_BUTTON_BIT) ? 1u : 0u;
     shift_register_ <<= 1;
     shift_register_ |= is_pressed;
 }
@@ -114,31 +114,24 @@ static void exec_button_state_machine(void)
     }
 }
 
+static void button_isr(void)
+{
+    disable_button_interrupt();
+    shift_register_ = SHIFT_REG_START;
+    state_ = BTN_STATE_PRESSED;
+    start_timer();
+}
+
 void hal_button_init(void)
 {
-    // Initialize digital input
-    P1DIR &= ~BUTTON_PIN_NR;  // Input
-    P1OUT |= BUTTON_PIN_NR;   // Pull-up
-    P1REN |= BUTTON_PIN_NR;   // Enable pull resistor
-    P1IES |= BUTTON_PIN_NR;   // High to low transition
+    mcal_dio_configure_input(BSP_BUTTON_PORT, BSP_BUTTON_BIT,
+                             MCAL_DIO_ACTIVE_LOW, MCAL_DIO_PULL_UP);
     enable_button_interrupt();
 
     // Configure timer with ACLK (active in LPM3), do not start it
     TA0CTL &= ~MC_3;         // Stop timer
     TA0CTL |= TASSEL__ACLK;  // ACLK = 32768Hz, stays on in LPM3
     TA0CCR0 = TICK_DURATION_COUNTS;
-}
-
-#pragma vector = PORT1_VECTOR
-__interrupt void Port1Isr(void)
-{
-    if (P1IFG & BUTTON_PIN_NR)
-    {
-        disable_button_interrupt();
-        shift_register_ = SHIFT_REG_START;
-        state_ = BTN_STATE_PRESSED;
-        start_timer();
-    }
 }
 
 #pragma vector = TIMER0_A0_VECTOR

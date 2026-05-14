@@ -28,6 +28,8 @@ void app_os_init(void)
     hal_mcu_wdg_init();
     hal_mcu_wdg_start();
 
+    hal_mcu_enable_interrupts();
+
     // Last function pointer in the list MUST be null!!
     while (g_init_funcs[i] != NULL)
     {

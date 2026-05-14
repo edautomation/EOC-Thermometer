@@ -23,11 +23,12 @@ void hal_sensor_configure(void);
 /**
  * @brief Get the last measured temperature.
  *
- * Returns the temperature value from the most recent completed measurement.
+ * Returns the temperature value from the most recent completed measurement
+ * in half-degrees Celsius. Divide by 2 to obtain degrees Celsius.
  *
- * @return Temperature in degrees Celsius.
+ * @return Temperature in half-degrees Celsius (e.g. 50 = 25.0°C, 49 = 24.5°C).
  */
-float hal_sensor_get_temperature(void);
+int16_t hal_sensor_get_temperature(void);
 
 /**
  * @brief Get the last measured humidity.

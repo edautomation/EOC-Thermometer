@@ -225,10 +225,9 @@ extern "C" void hal_display_show_splash(void)
     display_.ShowAllSegments();
 }
 
-extern "C" void hal_display_show_temperature(float temp)
+extern "C" void hal_display_show_temperature(int16_t temperature_x2)
 {
-    temp = std::round(temp * 2) / 2;  // to nearest 0.5
-    display_.ShowTemperature(temp);
+    display_.ShowTemperature(temperature_x2 / 2.0f);
 }
 
 extern "C" void hal_display_show_humidity(uint32_t humidity)

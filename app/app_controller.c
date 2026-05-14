@@ -14,9 +14,9 @@
  * PRIVATE FUNCTIONS
  * ========================================================================= */
 
-static bool is_temperature_valid(float temperature)
+static bool is_temperature_valid(int16_t temperature_x2)
 {
-    return temperature >= -40.0f && temperature <= 100.0f;
+    return temperature_x2 >= -80 && temperature_x2 <= 200;
 }
 
 static bool is_humidity_valid(uint32_t humidity)
@@ -107,6 +107,11 @@ static const struct state_t* state_init_process(enum event_t event)
         return &state_temperature;
     }
 
+    if (EVT_ERROR == event)
+    {
+        return &state_error;
+    }
+
     return NULL;
 }
 
@@ -117,7 +122,7 @@ static const struct state_t* state_init_process(enum event_t event)
 static void state_temperature_enter(void)
 {
     sensor_fail_cnt_ = 0u;
-    float temperature = hal_sensor_get_temperature();
+    int16_t temperature = hal_sensor_get_temperature();
     if (is_temperature_valid(temperature))
     {
         hal_display_show_temperature(temperature);
@@ -129,7 +134,7 @@ static const struct state_t* state_temperature_process(enum event_t event)
     const struct state_t* next_state = NULL;
     if (EVT_SENSOR_READ_COMPLETE == event)
     {
-        float temperature = hal_sensor_get_temperature();
+        int16_t temperature = hal_sensor_get_temperature();
         if (is_temperature_valid(temperature))
         {
             hal_display_show_temperature(temperature);
@@ -221,7 +226,7 @@ static const struct state_t* state_error_process(enum event_t event)
     const struct state_t* next_state = NULL;
     if (EVT_SENSOR_READ_COMPLETE == event)
     {
-        float temperature = hal_sensor_get_temperature();
+        int16_t temperature = hal_sensor_get_temperature();
         if (is_temperature_valid(temperature))
         {
             app_os_post(EVT_RECOVERED);

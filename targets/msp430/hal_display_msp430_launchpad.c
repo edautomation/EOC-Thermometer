@@ -19,10 +19,10 @@ void hal_display_show_splash(void)
     showChar('8', pos6);
 }
 
-void hal_display_show_temperature(float temp)
+void hal_display_show_temperature(int16_t temp_x2)
 {
     // Sanity check
-    if ((temp < -999.9f) || (temp > 999.9f))
+    if ((temp_x2 < -1999) || (temp_x2 > 1999))
     {
         return;
     }
@@ -33,32 +33,37 @@ void hal_display_show_temperature(float temp)
     showChar('C', pos6);
 
     // Handle negative values
-    if (temp < 0.0f)
+    if (temp_x2 < 0)
     {
-        temp *= (-1);
+        temp_x2 = (int16_t)(-temp_x2);
         // Negative sign
         LCDMEM[pos1 + 1] |= 0x04;
     }
 
-    int16_t temp_int = (int16_t)temp;
-    int16_t temp_dec = ((int16_t)(temp * 10.0) % 10);
-    if (temp_int >= 100)
+    int16_t int_part = temp_x2 >> 1;
+    int16_t tenths = (temp_x2 & 1) ? 5 : 0;
+
+    if (int_part >= 100)
     {
-        int16_t hundreds = temp_int / 100;
-        temp_int -= (hundreds * 100);
+        int16_t hundreds = int_part / 100;
+        int_part -= (hundreds * 100);
         showChar(hundreds + '0', pos2);
     }
-    if (temp_int >= 10)
+    if (int_part >= 10)
     {
-        int16_t tens = temp_int / 10;
-        temp_int -= (tens * 10);
+        int16_t tens = int_part / 10;
+        int_part -= (tens * 10);
         showChar(tens + '0', pos3);
     }
-    if (temp_int >= 1)
+    if (int_part >= 1)
     {
-        showChar(temp_int + '0', pos4);
+        showChar(int_part + '0', pos4);
     }
-    showChar(temp_dec + '0', pos5);
+    if (int_part == 0)
+    {
+        showChar('0', pos4);
+    }
+    showChar(tenths + '0', pos5);
 
     // Decimal point
     LCDMEM[pos4 + 1] |= 0x01;

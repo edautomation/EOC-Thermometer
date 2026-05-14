@@ -11,8 +11,8 @@
 #define RTC_1S_PREDIVIDER RTC_CLOCKPREDIVIDER_1024
 #define RTC_1S_MODULO     31U
 
-float temperature_ = 25.0f;  // Simulated temperature value
-uint32_t humidity_ = 50;     // Simulated humidity value
+int16_t temperature_x2_ = 50;
+uint32_t humidity_ = 50;  // Simulated humidity value
 
 void hal_sensor_init(void)
 {
@@ -25,14 +25,14 @@ void hal_sensor_configure(void)
     RTC_start(RTC_BASE, RTC_CLOCKSOURCE_XT1CLK);
 }
 
-float hal_sensor_get_temperature(void)
+int16_t hal_sensor_get_temperature(void)
 {
-    temperature_ += 0.1f;  // Simulate a changing temperature
-    if (temperature_ > 30.0f)
+    temperature_x2_++;
+    if (temperature_x2_ > 50)
     {
-        temperature_ = 25.0f;  // Reset to initial value
+        temperature_x2_ = -10;
     }
-    return temperature_;
+    return temperature_x2_;
 }
 
 uint32_t hal_sensor_get_humidity(void)

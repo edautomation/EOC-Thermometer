@@ -32,9 +32,9 @@ void hal_display_show_splash(void);
  *
  * Renders the given temperature value on the display.
  *
- * @param temperature Temperature in degrees Celsius.
+ * @param temperature_x2 Temperature in half-degrees Celsius (e.g. 50 = 25.0°C, 49 = 24.5°C).
  */
-void hal_display_show_temperature(float temperature);
+void hal_display_show_temperature(int16_t temperature_x2);
 
 /**
  * @brief Display a humidity reading.

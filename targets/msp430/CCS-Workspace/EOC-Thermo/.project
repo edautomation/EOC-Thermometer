@@ -84,9 +84,14 @@
 			<locationURI>PARENT-4-PROJECT_LOC/app/hal_display.h</locationURI>
 		</link>
 		<link>
-			<name>2_hal/hal_display_msp430.c</name>
+			<name>2_hal/hal_display_msp430_launchpad.c</name>
 			<type>1</type>
-			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_display_msp430.c</locationURI>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_display_msp430_launchpad.c</locationURI>
+		</link>
+		<link>
+			<name>2_hal/hal_display_msp430_thermoboard.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_display_msp430_thermoboard.c</locationURI>
 		</link>
 		<link>
 			<name>2_hal/hal_mcu.h</name>
@@ -104,9 +109,34 @@
 			<locationURI>PARENT-4-PROJECT_LOC/app/hal_sensor.h</locationURI>
 		</link>
 		<link>
-			<name>2_hal/hal_sensor_msp430.c</name>
+			<name>2_hal/hal_sensor_msp430_launchpad.c</name>
 			<type>1</type>
-			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_sensor_msp430.c</locationURI>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_sensor_msp430_launchpad.c</locationURI>
+		</link>
+		<link>
+			<name>2_hal/hal_sensor_msp430_thermoboard.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/hal_sensor_msp430_thermoboard.c</locationURI>
+		</link>
+		<link>
+			<name>2_hal/mcal_dio.h</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/mcal_dio.h</locationURI>
+		</link>
+		<link>
+			<name>2_hal/mcal_dio_msp430.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/mcal_dio_msp430.c</locationURI>
+		</link>
+		<link>
+			<name>2_hal/mcal_i2c.h</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/mcal_i2c.h</locationURI>
+		</link>
+		<link>
+			<name>2_hal/mcal_i2c_msp430.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/targets/msp430/mcal_i2c_msp430.c</locationURI>
 		</link>
 		<link>
 			<name>3_lib/byte_fifo.c</name>

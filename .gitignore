@@ -3,6 +3,9 @@ build/
 **settings.local.json
 **/Debug/
 **/Release/
+**/Launchpad/
+**/Rev2/
+**/Rev4/
 
 # Prerequisites
 *.d

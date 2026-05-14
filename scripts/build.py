@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).parent.resolve()
+ROOT_DIR = Path(__file__).parent.parent.resolve()
 
 GMAKE = Path("C:/ti/ccs2041/ccs/utils/bin/gmake.exe")
 MSP430_PROJECT_DIR = ROOT_DIR / "targets" / "msp430" / "CCS-Workspace" / "EOC-Thermo"

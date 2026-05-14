@@ -39,12 +39,12 @@ class Sensor
         }
     }
 
-    float GetTemperature()
+    int16_t GetTemperature()
     {
         const auto condition = interrupt_occurred_.load() && set_interrupt_.load();
         if (!condition)
         {
-            return -100.0f;
+            return -100;
         }
         static std::default_random_engine generator;
         static std::uniform_real_distribution<float> step_dist(0.0f, 5.0f);
@@ -67,7 +67,7 @@ class Sensor
                 temp_rising_ = true;
             }
         }
-        return temperature_;
+        return static_cast<int16_t>(temperature_ * 2.0f);
     }
 
     uint32_t GetHumidity()
@@ -159,7 +159,7 @@ extern "C" void hal_sensor_configure(void)
     sensor_instance_.Start();
 }
 
-extern "C" float hal_sensor_get_temperature(void)
+extern "C" int16_t hal_sensor_get_temperature(void)
 {
     return sensor_instance_.GetTemperature();
 }
